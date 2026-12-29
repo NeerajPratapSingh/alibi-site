@@ -1,32 +1,131 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en" data-style="xray"><head><meta charset="utf-8">
+<title>Alibi: your squad sees if you skip the gym</title>
+<meta name="description" content="Alibi is the gym app for you and a few friends. Check in with a photo at the gym, and everyone knows who trained. Now in closed testing on Google Play.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alibi: gym accountability with your squad</title>
-<meta name="description" content="Alibi: gym accountability with your squad.">
-<link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/site.css">
-</head>
-<body>
-<header><div class="wrap"><a class="brand" href="/"><img src="/icon.png" alt="">Alibi</a></div></header>
-<main class="wrap ">
+<meta name="theme-color" content="#04101C">
+<link rel="canonical" href="https://alibi.fit/"><link rel="icon" href="/icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://alibi.fit/"><meta property="og:title" content="Your squad sees if you skip"><meta property="og:description" content="The gym app for you and a few friends. Now in closed testing on Google Play."><meta property="og:image" content="https://alibi.fit/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geistmono.ttf);font-weight:100 900;font-display:swap}
+:root{--curve:cubic-bezier(.22,1,.36,1)}
+/* every colour, shape and font of the page */
+[data-style=xray]{color-scheme:dark;--font:Geist;--page:#04101C;--text:#D6EFFF;--btn:#BFE6FF;--btntext:#04101C;--hot:#FF7A5C;--hottext:#04101C;--nav:#071a2ce6;--menu:#04101cf2;--navtext:#D6EFFF;--panel:#071a2cf0;--ptext:#D6EFFF;--err:#FF9A84;--tag:#BFE6FF;--tagtext:#04101C;--out:#0B2A44;--outtext:#D6EFFF;--h1:linear-gradient(90deg,#FFFFFF,#8FCBF2);
+--steps:#071A2C;--stepstext:#D6EFFF;--s1:#04101C;--s2:#04101C;--s3:#04101C;--s4:#04101C;--s5:#04101C;--t1:#D6EFFF;--t2:#D6EFFF;--t3:#D6EFFF;--t4:#D6EFFF;--t5:#D6EFFF;--ask:#04101C;--asktext:#D6EFFF;--rb:2px;--rx:2px;--rnav:2px;--rc:2px;--rf:2px;--rs:2px;--top:0px}
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;background:var(--page)}
+body{color:var(--text);font-family:var(--font),system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:var(--rx)}ul,ol{list-style:none;padding:0}
+/* text styles, design 3 */
+.heading-1,.heading-2,.heading-3{font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.heading-1{font-size:60px;line-height:60px}.heading-2{font-size:48px;line-height:48px}.heading-3{font-size:36px;line-height:40px}.heading-5{font-size:24px;line-height:32px;font-weight:600;text-wrap:balance}.heading-6{font-size:20px;line-height:28px;font-weight:600}
+.title-1{font-size:20px;line-height:28px;font-weight:500;text-wrap:pretty}.title-3{font-size:16px;line-height:24px;font-weight:500}.title-4{font-size:14px;line-height:20px;font-weight:500}
+.body-2{font-size:16px;line-height:24px;font-weight:500;text-wrap:pretty}.button-md{font-size:16px;line-height:24px;font-weight:600}.button-sm{font-size:14px;line-height:20px;font-weight:600}.caption-1{font-size:14px;line-height:20px;font-weight:500}
+@media(min-width:1400px){.heading-1{font-size:96px;line-height:96px}}@media(min-width:1100px) and (max-width:1399px){.heading-1{font-size:72px;line-height:72px}}@media(min-width:1100px){.heading-2{font-size:72px;line-height:72px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:var(--rb);background:var(--btn);color:var(--btntext);transition:background-color .3s var(--curve),color .3s var(--curve),transform .5s var(--curve)}
+.btn.button-sm{min-height:44px;border-radius:var(--rx)}.btn:hover{background:color-mix(in srgb,var(--btn) 86%,var(--btntext));transform:translateY(-2px)}.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.5;pointer-events:none}.btn svg{transition:transform .5s var(--curve)}.btn:hover svg{transform:translateX(4px)}.btn.still:hover svg{transform:none}.btn.hot{background:var(--hot);color:var(--hottext);animation:now 1.1s var(--curve) infinite alternate}@keyframes now{from{transform:none}to{transform:scale(1.05)}}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.ghost:hover{background:var(--btn);color:var(--btntext)}
+svg.i{width:20px;height:20px;fill:currentColor;flex:none}
+.skip{position:fixed;left:16px;top:-96px;z-index:50}.skip:focus{top:16px}
 
-<h1>Your squad sees if you skip.</h1>
-<p class="lead">Alibi keeps you going to the gym with a small squad of friends. Check in with photo proof, keep your streak alive, and nudge whoever's slacking.</p>
-<p><span class="soon">Coming soon to Google Play</span></p>
-<div class="grid">
-<div class="card"><h3>Check in with proof</h3><p>Two photos at your gym, matched to its location, or a short clip for a home workout. No proof, no streak.</p></div>
-<div class="card"><h3>Train as a squad</h3><p>See who trained today, nudge the ones who didn't, and keep each other's streaks alive.</p></div>
-<div class="card"><h3>Plan and eat right</h3><p>A training plan and meals that fit your goal, or build your own day and log what you eat.</p></div>
-</div>
-<h2>Questions?</h2>
-<p>Write to <a href="mailto:hello@alibi.fit">hello@alibi.fit</a>.</p>
+/* the stage: colour, giant word, body */
+#bg{position:fixed;inset:0;background:var(--page);transition:background-color .8s var(--curve);z-index:-3}
+#words{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}#words b{position:absolute;left:50%;top:50%;font-size:128px;line-height:1;font-weight:700;letter-spacing:-.04em;white-space:nowrap;opacity:0;transition:opacity .8s var(--curve);will-change:transform}
+#c,#lines,#tags{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh}#c{z-index:0;touch-action:pan-y;transition:opacity .5s var(--curve)}#c.off,#c.dim.off{opacity:0}#c.dim{opacity:.34}
+#lines{z-index:1;pointer-events:none;transition:opacity .3s}#tags{z-index:2;pointer-events:none;transition:opacity .3s}
+#tags button{position:absolute;top:0;left:0;min-height:44px;padding:0 4px;color:inherit;font:600 16px/18px var(--font),system-ui,sans-serif;text-align:left;pointer-events:auto;width:min-content}#tags [data-s=r]{text-align:right}#tags.one button{width:max-content;white-space:nowrap;font-size:14px}#tags .off{opacity:.85}#tags .now{opacity:1}.hide{opacity:0!important}.hide button{pointer-events:none!important}
+body:not(.map) #lines,body:not(.map) #tags,body:not(.inside) #lines,body:not(.inside) #tags{opacity:0}body:not(.map) #tags button,body:not(.inside) #tags button{pointer-events:none}
+.name{position:fixed;left:0;top:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .5s var(--curve)}body.crew .name{opacity:1}.name span{padding:4px 12px;border-radius:var(--rx);background:var(--tag);color:var(--tagtext);white-space:nowrap}.name em{font-style:normal}.name.out span{background:var(--out);color:var(--outtext)}
+#poster{position:fixed;z-index:-1;right:8vw;bottom:0;height:80vh;opacity:.9}
 
+/* navigation */
+#nav{position:fixed;z-index:20;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:24px;padding:8px 8px 8px 16px;border-radius:var(--rnav);background:var(--nav);color:var(--navtext);--btn:var(--navtext);--btntext:var(--steps);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);white-space:nowrap}
+#nav>a:first-child{font-size:20px;line-height:28px;font-weight:700}#nav .links{display:flex;gap:24px}#nav .links a{padding:12px 0;opacity:.8;transition:opacity .3s var(--curve)}#nav .links a:hover,#nav .links a[aria-current]{opacity:1}#menu{display:none}
+#panel{position:fixed;inset:0;z-index:19;background:var(--menu);color:var(--navtext);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);display:grid;align-content:center;gap:24px;padding:24px;opacity:0;visibility:hidden;transition:opacity .5s var(--curve),visibility .5s}#panel a{opacity:0;transform:translateY(24px);transition:opacity .5s var(--curve),transform .5s var(--curve)}
+body.open #panel{opacity:1;visibility:visible}body.open #panel a{opacity:1;transform:none;transition-delay:calc(var(--n)*60ms + 80ms)}
+@media (max-width:960px) and (max-aspect-ratio:115/100){#nav{left:16px;right:16px;transform:none;justify-content:space-between;gap:8px}#nav .links{display:none}#nav .btn{margin-left:auto}#menu{display:grid;place-items:center;width:44px;height:44px}#menu i{grid-area:1/1;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .5s var(--curve)}#menu i:first-child{transform:translateY(-4px)}#menu i:last-child{transform:translateY(4px)}.open #menu i:first-child{transform:rotate(45deg)}.open #menu i:last-child{transform:rotate(-45deg)}}
+
+/* acts */
+main{position:relative;z-index:3;pointer-events:none}main a,main button,main input,main label,main summary,.solid{pointer-events:auto}
+.act{position:relative;height:240vh}.act.short{height:170vh}#hero{height:150vh}.pin{position:sticky;top:0;height:100vh;height:100svh;max-width:1440px;margin:auto;padding:96px 40px 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.pin.right{align-items:flex-end}.copy{width:100%;max-width:480px;display:grid;gap:24px;justify-items:start}#hero .copy{max-width:680px}
+#hero .heading-1{background:var(--h1);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:12px;margin-bottom:-12px}
+.rise{transition:opacity .7s var(--curve),transform .7s var(--curve)}.js .rise:not(.in){opacity:0;transform:translateY(32px)}
+
+/* check in photos */
+#photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px}.photo{position:relative;aspect-ratio:4/5;border-radius:var(--rc);background:color-mix(in srgb,currentColor 10%,transparent);overflow:hidden;display:grid;place-items:center;text-align:center;padding:16px}.photo canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(1.08);transition:opacity .5s var(--curve),transform .8s var(--curve)}.photo.got canvas{opacity:1;transform:none}.photo span{opacity:.75}.photo.got span{position:absolute;left:8px;bottom:8px;padding:4px 8px;border-radius:var(--rx);background:var(--out);color:var(--outtext);opacity:1}
+#frame{color:var(--lens);position:fixed;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s var(--curve)}body.lens.inside #frame{opacity:1}#frame i{position:absolute;width:40px;height:40px;border:4px solid currentColor}#frame i:nth-child(1){left:0;top:0;border-width:var(--fw,4px) 0 0 var(--fw,4px);border-top-left-radius:var(--rc)}#frame i:nth-child(2){right:0;top:0;border-width:var(--fw,4px) var(--fw,4px) 0 0;border-top-right-radius:var(--rc)}#frame i:nth-child(3){left:0;bottom:0;border-width:0 0 var(--fw,4px) var(--fw,4px);border-bottom-left-radius:var(--rc)}#frame i:nth-child(4){right:0;bottom:0;border-width:0 var(--fw,4px) var(--fw,4px) 0;border-bottom-right-radius:var(--rc)}#frame b{position:absolute;inset:12px;border-radius:var(--rb);background:#fff;opacity:0}#frame.flash b{animation:flash .6s var(--curve)}@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+
+/* week */
+#split{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}#split button{min-height:64px;border-radius:var(--rb);background:color-mix(in srgb,currentColor 10%,transparent);transition:background-color .5s var(--curve),color .5s var(--curve),transform .5s var(--curve)}#split button:hover{transform:translateY(-2px)}#split [aria-pressed=true]{background:var(--btn);color:var(--btntext)}
+#moves{display:grid;gap:8px;width:100%}#moves li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-radius:var(--rb);background:color-mix(in srgb,currentColor 10%,transparent)}#moves span{opacity:.75;white-space:nowrap}
+#card{width:100%;border-radius:var(--rc);padding:24px;background:var(--panel);color:var(--ptext);--btn:var(--ptext);--btntext:var(--steps);display:grid;gap:12px;justify-items:start}#card h3{display:flex;gap:12px;align-items:center}#card h3 i{width:16px;height:16px;border-radius:50%}.row{display:flex;gap:8px;flex-wrap:wrap}
+
+#tagline .pin{align-items:center}#tagline p{max-width:920px;text-align:center}#tagline span{opacity:.28;transition:opacity .6s var(--curve)}#tagline span.on{opacity:1}
+
+/* solid sections */
+.solid{position:relative;padding:96px 40px}.solid>div{max-width:1200px;margin:auto}
+#steps{background:var(--steps);color:var(--stepstext);border-radius:var(--top) var(--top) 0 0}#steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}#steps li{border-radius:var(--rs);background:var(--s1);color:var(--t1);padding:32px 32px 0;overflow:hidden;display:grid;gap:12px;align-content:start;height:640px}#steps li:nth-child(2){background:var(--s2);color:var(--t2)}#steps li:nth-child(3){background:var(--s3);color:var(--t3)}#steps li p{opacity:.9}#steps .up{display:flex;flex-direction:column;padding:0 32px 32px}#steps .up .ph{order:-1;margin:-210px auto 24px;width:min(320px,100%)}.ph{margin:20px auto 0;width:min(280px,100%);border-radius:40px;padding:8px;background:#0f0302;will-change:transform}.ph img{display:block;width:100%;border-radius:32px}
+#more{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}#more article{border-radius:var(--rs);background:var(--s4);color:var(--t4);display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:32px 32px 0;height:360px;overflow:hidden}#more article:last-child{background:var(--s5);color:var(--t5)}#more article>div:first-child{display:grid;gap:12px;align-content:start}#more .ph{margin-top:0}
+#ask{background:var(--ask);color:var(--asktext)}#ask>div{display:grid;grid-template-columns:5fr 7fr;gap:64px}details{border-radius:var(--rc);background:color-mix(in srgb,currentColor 6%,transparent);margin-bottom:8px;transition:background-color .3s var(--curve)}details:hover,details[open]{background:color-mix(in srgb,currentColor 10%,transparent)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-radius:var(--rc)}summary::-webkit-details-marker{display:none}summary svg{transition:transform .5s var(--curve)}[open] summary svg{transform:rotate(180deg)}details p{padding:0 24px 24px;opacity:.85;max-width:560px}
+form,#ok{width:100%;max-width:480px;border-radius:var(--rf);background:var(--panel);color:var(--ptext);--btn:var(--ptext);--btntext:var(--steps);padding:32px;display:grid;gap:24px;pointer-events:auto}input[type=email]{width:100%;height:48px;margin-top:8px;padding:8px 12px;border-radius:var(--rb);border:2px solid color-mix(in srgb,currentColor 35%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);font-size:16px;line-height:24px;transition:border-color .3s var(--curve)}input::placeholder{color:inherit;opacity:.65}input[type=email]:focus{border-color:var(--hot);outline:0}fieldset{border:0;padding:0}legend{padding:0;margin-bottom:8px}.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative}.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.seg span{display:grid;place-items:center;height:48px;border-radius:var(--rb);background:color-mix(in srgb,currentColor 10%,transparent);transition:background-color .3s var(--curve),color .3s var(--curve)}.seg input:hover+span{background:color-mix(in srgb,currentColor 18%,transparent)}.seg :checked+span{background:var(--btn)!important;color:var(--btntext)}.seg :focus-visible+span{outline:2px solid var(--hot);outline-offset:4px}form .btn{background:var(--hot);color:var(--hottext)}form .btn:hover{background:color-mix(in srgb,var(--hot) 86%,var(--ptext))}#err{color:var(--err)}#err:empty{display:none}
+footer.solid{background:var(--ask);color:var(--asktext);padding-block:40px}footer>div{display:flex;gap:12px 24px;flex-wrap:wrap;opacity:.9}footer a{padding:12px 0}footer span{padding:12px 0}footer a:hover{text-decoration:underline}
+
+@media(min-width:961px){#squadh{font-size:60px;line-height:60px}}@media(max-width:1000px){#steps ol{grid-template-columns:1fr}#steps li{height:600px}#more{grid-template-columns:1fr}#ask>div{grid-template-columns:1fr;gap:40px}}
+@media (max-width:960px) and (max-aspect-ratio:115/100){.name span{font-size:14px;line-height:20px;padding:4px 8px}.pin{padding:80px 16px 24px;justify-content:flex-end}#hero .pin{justify-content:flex-start;padding-top:96px}.copy{gap:16px;max-width:none}.heading-1{font-size:48px;line-height:48px}.heading-2{font-size:36px;line-height:40px}.title-1{font-size:18px;line-height:28px}.solid{padding:64px 16px}#steps ol{margin-top:40px;gap:16px}#steps li{padding:24px 24px 0;height:560px}#steps .up{padding:0 24px 24px;height:auto}#steps .up .ph{margin-top:-184px;width:min(280px,100%)}#more{gap:16px}#more article{padding:24px 24px 0;height:320px;gap:16px}#photos{max-width:248px}.photo{padding:8px}#card{padding:16px;gap:8px}#moves li{padding:8px 12px}#join .pin{height:auto;min-height:100svh;padding-top:300px}#join{height:auto!important}form,#ok{padding:24px;gap:16px}#tagline .pin{justify-content:center}#split button{min-height:48px}}
+@media (max-width:960px) and (max-aspect-ratio:115/100) and (max-height:720px){#week .title-1,#moves li:nth-child(3){display:none}#photos{max-width:200px}}
+@media(max-width:379px){.heading-1{font-size:36px;line-height:40px}.name em{display:none}}
+@media(max-height:560px) and (min-aspect-ratio:115/100){.pin{padding:72px 40px 16px}.copy{gap:12px;max-width:360px}.heading-1,.heading-2,#squadh{font-size:36px;line-height:40px}#hero .copy{max-width:420px}.title-1{font-size:16px;line-height:24px}#photos{max-width:168px}.photo span{display:none}#moves{display:none}#card{padding:16px;gap:8px}#card .body-2{display:none}#join{height:auto}#join .pin{position:relative;height:auto;min-height:100svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition-property:opacity,background-color,color!important}.js .rise:not(.in){transform:none}#words b{transform:translate(-50%,-50%) scale(var(--k,1))!important}}
+
+/* what makes each look more than a colour */
+[data-style=xray] :is(.heading-1,.heading-2,.heading-3){font-weight:400;letter-spacing:-.045em}[data-style=xray] :is(.caption-1,.button-md,.button-sm,.title-3,.title-4,#tags button){font-family:"Geist Mono",monospace;font-weight:500;letter-spacing:-.02em}
+[data-style=xray] :is(#form,#ok,#card,#nav,.photo,#moves li,#split button,details,#steps li,#more article){box-shadow:inset 0 0 0 1px #1D4B70}
+[data-style=xray] #words b{color:transparent!important;-webkit-text-stroke:1px #123955;font-weight:600}[data-style=xray]{--fw:2px}
+[data-style=xray] #tags button{font-family:Geist,system-ui,sans-serif;letter-spacing:0}@media (max-width:960px) and (max-aspect-ratio:115/100){[data-style=xray] .name .title-3{font-family:Geist,system-ui,sans-serif!important;letter-spacing:0!important;padding:4px 6px}}
+/* the scan: soft glow, beam, and app screens that show their real colours when it passes */
+#glow{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.7;transition:opacity .5s var(--curve)}#c.off~#glow{opacity:0}#c.dim~#glow{opacity:.2}
+#beam{position:fixed;left:0;top:0;z-index:1;height:2px;background:#CDEEFF;box-shadow:0 0 24px 2px #4DB8FF;opacity:0;pointer-events:none;will-change:transform}
+.ph{position:relative}.ph img{filter:grayscale(1) contrast(1.2) brightness(1.2)}.ph::after{content:"";position:absolute;inset:8px;border-radius:32px;background:#1E8AD6;mix-blend-mode:color;pointer-events:none}.ph .real{position:absolute;z-index:1;left:8px;top:8px;width:calc(100% - 16px);filter:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--curve)}.ph i{position:absolute;z-index:2;left:0;right:0;top:8px;bottom:0;border-top:2px solid #CDEEFF;filter:drop-shadow(0 0 12px #4DB8FF);opacity:0;pointer-events:none;transition:transform 1.2s var(--curve),opacity .3s}.ph.live .real{clip-path:inset(0)}.ph.live i{transform:translateY(100%);opacity:1}
+</style></head><body>
+<script>document.documentElement.className='js'</script>
+<a class="btn button-md skip" href="#steps">Skip to how it works</a>
+<div id="bg"></div><div id="words" aria-hidden="true"></div>
+<canvas id="c" class="off" aria-label="A 3D body training while you scroll"></canvas><canvas id="glow" aria-hidden="true"></canvas><div id="beam" aria-hidden="true"></div><canvas id="lines" aria-hidden="true"></canvas><div id="tags" class="hide"></div>
+<div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+<div class="name" aria-hidden="true"><span class="title-3">Alex<em>, done</em></span></div><div class="name" aria-hidden="true"><span class="title-3">Maya<em>, training</em></span></div><div class="name out" aria-hidden="true"><span class="title-3" id="leo">Leo<em>, not here</em></span></div>
+
+<nav id="nav" aria-label="Main"><a href="#hero">Alibi</a><div class="links title-4"><a href="#steps">How it works</a><a href="#ask">Questions</a></div><a class="btn button-sm" href="#join">Join the test</a><button id="menu" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></nav>
+<div id="panel"><a class="heading-3" href="#hero" style="--n:0">Start</a><a class="heading-3" href="#steps" style="--n:1">How it works</a><a class="heading-3" href="#ask" style="--n:2">Questions</a><a class="heading-3" href="#join" style="--n:3">Join the test</a></div>
+
+<main>
+<section class="act" id="hero"><div class="pin"><div class="copy"><h1 class="heading-1">Your squad sees<br>if you skip</h1><p class="title-1" style="max-width:440px">Alibi is the gym app for you and a few friends. Check in with a photo at the gym, and everyone knows who trained.</p><a class="btn button-md" href="#join">Join the test<svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a><p class="caption-1">In closed testing on Google Play, for Android</p></div></div></section>
+
+<section class="act" id="checkin"><div class="pin"><div class="copy"><h2 class="heading-2">Prove you went</h2><p class="title-1">One photo when you arrive. Then one more at a random time, so nobody can snap a photo and go home.</p><div id="photos"><div class="photo"><canvas width="320" height="400"></canvas><span class="caption-1">First photo</span></div><div class="photo"><canvas width="320" height="400"></canvas><span class="caption-1">Second photo, any minute</span></div></div><button class="btn button-md still" id="shoot"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,52H182.42L170,33.34A12,12,0,0,0,160,28H96a12,12,0,0,0-10,5.34L73.57,52H48A28,28,0,0,0,20,80V192a28,28,0,0,0,28,28H208a28,28,0,0,0,28-28V80A28,28,0,0,0,208,52Zm4,140a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V80a4,4,0,0,1,4-4H80a12,12,0,0,0,10-5.34L102.42,52h51.15L166,70.66A12,12,0,0,0,176,76h32a4,4,0,0,1,4,4ZM128,84a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,84Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,156Z"/></svg><span aria-live="polite">Take the first photo</span></button></div></div></section>
+
+<section class="act" id="squad"><div class="pin"><div class="copy" style="max-width:400px"><h2 class="heading-2" id="squadh">Two trained<br>One did not</h2><p class="title-1" id="squadp">Three to five friends share one board. An empty spot is hard to miss, and harder to explain.</p><button class="btn button-md still" id="nudge">Nudge Leo</button></div></div></section>
+
+<section class="act" id="week"><div class="pin right"><div class="copy"><h2 class="heading-2">Know what today is for</h2><p class="title-1">Alibi plans your week around the days you can train. Change any of it.</p><div id="split" class="button-md"><button aria-pressed="true">Push</button><button aria-pressed="false">Pull</button><button aria-pressed="false">Legs</button></div><ul id="moves" class="title-3"></ul></div></div></section>
+
+<section class="act" id="map"><div class="pin"><div class="copy"><h2 class="heading-2">Tap a muscle<br>See how to train it</h2><div id="card" aria-live="polite"><h3 class="heading-5"><i></i><span></span></h3><p class="body-2"></p><div class="row"><button class="btn button-md still" id="show"></button><button class="btn button-md ghost still" id="flip">See the back</button></div></div></div></div></section>
+
+<section class="act" id="tagline"><div class="pin"><p class="heading-1" id="words1">You do not need more motivation. You need friends who notice when you are missing.</p></div></section>
+
+<section class="solid" id="steps"><div><h2 class="heading-2 rise" style="max-width:680px">Three steps, and no more excuses</h2>
+<ol><li class="rise"><h3 class="heading-5">Make a squad</h3><p class="body-2">Invite two to four friends. Everyone gets a spot on the same board.</p><div class="ph"><img src="img/squad.jpg" alt="The squad board in Alibi: Alex is done, Maya is training, Leo can be nudged"></div></li>
+<li class="rise up"><h3 class="heading-5">Check in at the gym</h3><p class="body-2">Tap the plus and take a photo. It only counts from inside your gym.</p><div class="ph"><img src="img/check-in.jpg" alt="The Alibi home screen with the check in button"></div></li>
+<li class="rise"><h3 class="heading-5">Keep your streak</h3><p class="body-2">Pick how many days a week you train. Miss your goal and the streak ends.</p><div class="ph"><img src="img/me.jpg" alt="Five weeks of gym days and a nine day streak in Alibi"></div></li></ol>
+<div id="more"><article class="rise"><div><h3 class="heading-5">Food from your country</h3><p class="body-2">Meals you can actually buy near you, or log your own.</p></div><div class="ph"><img src="img/nutrition.jpg" alt="Calories left today and the next meal in Alibi"></div></article><article class="rise"><div><h3 class="heading-5">Every set written down</h3><p class="body-2">See what you lifted last time, then beat it.</p></div><div class="ph"><img src="img/workout-0.jpg" alt="An upper body workout with sets and weights in Alibi"></div></article></div></div></section>
+
+<section class="solid" id="ask"><div><h2 class="heading-2 rise">Before you ask</h2><div id="faq" class="rise"></div></div></section>
+
+<section class="act short" id="join"><div class="pin right"><form id="form" novalidate><div><h2 class="heading-3">Join the test</h2><p class="body-2" style="margin-top:8px">Alibi is in closed testing on Google Play. It is free, and you can leave whenever you want.</p></div><label class="title-3" for="email">Your Google Play email<input type="email" id="email" name="email" autocomplete="email" placeholder="you@gmail.com" aria-describedby="err"></label><fieldset><legend class="title-3">Your phone</legend><div class="seg button-md"><label><input type="radio" name="phone" id="android" checked><span>Android</span></label><label><input type="radio" name="phone" id="iphone"><span>iPhone</span></label></div></fieldset><fieldset><legend class="title-3">Who is coming with you?</legend><div class="seg button-md"><label><input type="radio" name="who" id="friends" checked><span>Friends</span></label><label><input type="radio" name="who" id="solo"><span>Just me</span></label></div></fieldset><p id="err" class="title-4" role="alert"></p><button class="btn button-md" id="send">Join the test</button><p style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input type="text" id="site" tabindex="-1" autocomplete="off"></label></p><p class="caption-1" id="fine">Google Play needs this email to let you in. We only use it for the test.</p><p class="caption-1">For people aged 18 and over. <a href="/privacy/#test" style="text-decoration:underline;display:inline-flex;align-items:center;min-height:44px">What we do with your email</a></p></form>
+<div id="ok" hidden tabindex="-1"><h2 class="heading-3">You are on the list</h2><p class="body-2" id="okp"></p><p class="caption-1">Wrong email? Write to <a href="mailto:hello@alibi.fit" style="text-decoration:underline">hello@alibi.fit</a>.</p></div></div></section>
 </main>
-<footer><div class="wrap">
-<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/delete-account/">Delete your account</a><a href="mailto:hello@alibi.fit">hello@alibi.fit</a>
-<p>Alibi is made by Neeraj Pratap Singh, Bengaluru, India.</p>
-</div></footer>
-</body>
-</html>
+<noscript><p style="position:relative;z-index:9;padding:24px">To join the closed test without JavaScript, write to <a href="mailto:hello@alibi.fit">hello@alibi.fit</a> with your Google Play email.</p></noscript>
+<footer class="solid title-4" style="z-index:3"><div><span>Alibi, made in Bengaluru</span><a href="mailto:hello@alibi.fit">hello@alibi.fit</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/delete-account/">Delete your account</a><a href="body/licences.txt">3D model credits</a></div></footer>
+
+<script src="three.min.js"></script><script src="body/engine.js"></script><script src="body/labels.js"></script><script src="body/kept.js"></script><script src="body/body.js"></script><script src="site.js"></script>
+</body></html>

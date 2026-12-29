@@ -1,31 +1,27 @@
-@font-face{font-family:Instrument;src:url(/fonts/InstrumentSans-400.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Instrument;src:url(/fonts/InstrumentSans-600.ttf);font-weight:600;font-display:swap}
-@font-face{font-family:Instrument;src:url(/fonts/InstrumentSans-700.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:Pixel;src:url(/fonts/PixelifySans-700.ttf);font-weight:700;font-display:swap}
-:root{--bg:#F3E9DC;--card:#FBF5EC;--ink:#1C1714;--muted:#6B5F55;--ember:#D7262E;--line:#1C1714}
-@media (prefers-color-scheme:dark){:root{--bg:#17120F;--card:#221B17;--ink:#F5EDE3;--muted:#B4A698;--ember:#FF4A4F;--line:#3A302A}}
+@font-face{font-family:Geist;src:url(/fonts/geist.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/fonts/geistmono.ttf);font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#04101C;--card:#071A2C;--ink:#D6EFFF;--muted:#9CC3DC;--ice:#BFE6FF;--line:#1D4B70}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Instrument,system-ui,sans-serif}
-a{color:var(--ember);font-weight:600}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Geist,system-ui,sans-serif;overflow-wrap:break-word}
+a{color:var(--ice);font-weight:500;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{padding:22px 0}
-header .wrap{display:flex;align-items:center;gap:12px}
-header img{width:40px;height:40px}
-header a.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 26px Pixel,Instrument,sans-serif}
-main{padding-bottom:40px}
-h1{font:700 clamp(34px,7vw,52px)/1.1 Pixel,Instrument,sans-serif;margin:18px 0 12px}
-h2{font-size:24px;line-height:1.25;margin:36px 0 8px}
-h3{font-size:19px;margin:24px 0 6px}
-p,li{color:var(--ink)}
-.lead{font-size:20px;color:var(--muted);max-width:34em}
-.card{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--line);padding:22px;margin:20px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.grid .card{margin:0}
-.grid h3{margin-top:0}
-.btn{display:inline-block;background:var(--ember);color:#fff;text-decoration:none;border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line);padding:12px 20px;font-weight:700;margin:8px 10px 8px 0}
-.soon{display:inline-block;border:2px dashed var(--muted);border-radius:12px;padding:8px 14px;color:var(--muted);font-weight:600}
-.code{font:700 34px Pixel,monospace;letter-spacing:4px}
-footer{border-top:2px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:15px}
-footer a{margin-right:16px}
-.legal h1{font-size:clamp(30px,6vw,44px)}
+header{padding:20px 0}
+header a.brand{display:inline-flex;align-items:center;min-height:44px;gap:12px;text-decoration:none;color:var(--ink);font-size:20px;font-weight:700}
+header img{width:36px;height:36px;border-radius:4px}
+main{padding-bottom:48px}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.05;font-weight:400;letter-spacing:-.045em;margin:32px 0 16px;text-wrap:balance}
+h2{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-.02em;margin:40px 0 8px}
+h3{font-size:18px;font-weight:600;margin:24px 0 4px}
+.lead{font-size:20px;line-height:1.5;color:var(--muted);max-width:34em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:24px;margin:24px 0}
+.card>:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--ice);color:var(--bg);text-decoration:none;border-radius:2px;padding:8px 16px;font:500 16px/24px "Geist Mono",monospace;margin:8px 12px 8px 0}
+.btn:hover{background:#D6EFFF}
+.btn.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
+.code{font:500 40px/1.2 "Geist Mono",monospace;letter-spacing:.12em;margin:8px 0;color:#fff}
+.steps{padding-left:24px}.steps li{padding:8px 0 8px 4px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:15px}
+footer a{display:inline-block;padding:10px 0;margin-right:20px}
+.legal h1{font-size:clamp(32px,6vw,48px)}
