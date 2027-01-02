@@ -1,27 +1,19 @@
-@font-face{font-family:Geist;src:url(/fonts/geist.ttf);font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url(/fonts/geistmono.ttf);font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#04101C;--card:#071A2C;--ink:#D6EFFF;--muted:#9CC3DC;--ice:#BFE6FF;--line:#1D4B70}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Geist,system-ui,sans-serif;overflow-wrap:break-word}
-a{color:var(--ice);font-weight:500;text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+/* legal pages, invites and "not found": same paper and ink as the home page */
+@font-face{font-family:Gothic;src:url(/fonts/LeagueGothic.ttf);font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Spartan;src:url(/fonts/LeagueSpartan.ttf);font-weight:100 900;font-display:swap}
+:root{--ink:#1f110e;--paper:#f4e3cc;--red:#b32813;--mus:#eaa62c}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;background:var(--ink)}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.6 Spartan,system-ui,sans-serif;overflow-wrap:break-word}
+a{color:var(--red);font-weight:600;text-underline-offset:4px}:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{padding:20px 0}
-header a.brand{display:inline-flex;align-items:center;min-height:44px;gap:12px;text-decoration:none;color:var(--ink);font-size:20px;font-weight:700}
-header img{width:36px;height:36px;border-radius:4px}
-main{padding-bottom:48px}
-h1{font-size:clamp(36px,7vw,60px);line-height:1.05;font-weight:400;letter-spacing:-.045em;margin:32px 0 16px;text-wrap:balance}
-h2{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-.02em;margin:40px 0 8px}
-h3{font-size:18px;font-weight:600;margin:24px 0 4px}
-.lead{font-size:20px;line-height:1.5;color:var(--muted);max-width:34em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:24px;margin:24px 0}
-.card>:first-child{margin-top:0}
-.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--ice);color:var(--bg);text-decoration:none;border-radius:2px;padding:8px 16px;font:500 16px/24px "Geist Mono",monospace;margin:8px 12px 8px 0}
-.btn:hover{background:#D6EFFF}
-.btn.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
-.code{font:500 40px/1.2 "Geist Mono",monospace;letter-spacing:.12em;margin:8px 0;color:#fff}
+header{padding:14px 0;background:var(--ink)}header a.brand{display:inline-flex;align-items:center;min-height:44px;gap:12px;text-decoration:none;color:var(--paper);font-size:24px;font-weight:800}header img{width:40px;height:40px;border-radius:9px}
+main{padding-bottom:72px}
+h1{font:400 clamp(60px,11vw,112px)/.88 Gothic,Impact,sans-serif;text-transform:uppercase;margin:56px 0 24px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:48px 0 8px}h3{font-size:20px;font-weight:700;margin:24px 0 4px}
+.lead{font-size:22px;line-height:1.45;max-width:34em}
+.card{background:var(--ink);color:var(--paper);padding:28px;margin:28px 0;clip-path:polygon(.4% 0,100% 1%,99.5% 100%,0 99%)}.card a{color:var(--mus)}.card>:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;min-height:56px;background:var(--mus);color:var(--ink);text-decoration:none;padding:6px 24px 2px;font-size:19px;font-weight:700;margin:8px 12px 8px 0;clip-path:polygon(1% 4%,99.2% 0,100% 95%,.4% 100%)}.btn:hover{background:#f6bb4b}.btn.quiet{background:var(--ink);color:var(--paper)}.btn.quiet:hover{background:#3b231d}.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--red)}
+.code{font:400 72px/1 Gothic,Impact,sans-serif;letter-spacing:.08em;margin:8px 0 0;color:var(--mus)}
 .steps{padding-left:24px}.steps li{padding:8px 0 8px 4px}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:15px}
-footer a{display:inline-block;padding:10px 0;margin-right:20px}
-.legal h1{font-size:clamp(32px,6vw,48px)}
+footer{background:var(--ink);padding:28px 0 40px;color:var(--paper);font-size:16px}footer a{display:inline-block;padding:10px 0;margin-right:20px;color:var(--paper)}
+.legal h1{font-size:clamp(52px,9vw,88px)}
